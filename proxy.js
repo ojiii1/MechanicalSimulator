@@ -1,7 +1,7 @@
 // Vercel Routing Middleware — Proteksi password sisi server (gratis, tanpa dependency)
 
 const COOKIE_NAME = 'pv_auth';
-const MAX_AGE_SECONDS = 60 * 60 * 24 * 7; // 7 hari
+const MAX_AGE_SECONDS = 60 * 60 * 12; // 12 jam
 const encoder = new TextEncoder();
 
 async function deriveToken(password) {
@@ -160,7 +160,7 @@ function loginPage(errorMessage = '') {
       <input id="password" name="password" type="password" autocomplete="current-password" required autofocus placeholder="Masukkan password" />
       <button type="submit">Masuk</button>
     </form>
-    <p class="note">Sesi login berlaku selama 7 hari di browser ini.</p>
+    <p class="note">Sesi login berlaku selama 12 jam di browser ini.</p>
   </main>
 </body>
 </html>`;

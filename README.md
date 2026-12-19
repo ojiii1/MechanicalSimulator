@@ -34,7 +34,7 @@ Aplikasi web statis mandiri (**PV Rooftop Mechanical Simulator V3.2.3**) untuk k
 
 ### Keluar (Logout)
 
-Pengunjung dapat mengakhiri sesi login (masa berlaku cookie 7 hari) dengan membuka alamat:
+Pengunjung dapat mengakhiri sesi login (masa berlaku cookie 12 jam) dengan membuka alamat:
 
 ```text
 https://domain-anda.vercel.app/__logout
