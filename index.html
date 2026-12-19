@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>PV Rooftop Mechanical Simulator V3.2.3</title>
+<title>PV Rooftop Mechanical Simulator V3.3.1</title>
 <style>
 
 /* Embedded ITC Avant Garde Gothic font files — keeps the simulator usable offline. */
@@ -683,7 +683,7 @@ body.model-presentation{overflow:hidden}
 #pickPanel .pick-head{display:flex;align-items:center;justify-content:space-between;gap:8px} #pickPanel strong{color:#203b4e;font-size:13px} #pickPanel p{margin:0;font-size:11px;color:#536779;line-height:1.5} #pickPanel .pick-actions{display:flex;gap:6px;flex-wrap:wrap} #pickPanel button{min-height:30px} #pickPanel button:disabled{opacity:.45;cursor:default} #scene3d.pick-enabled{cursor:crosshair} #pickToggle[aria-pressed=true],#pickIsolate[aria-pressed=true],#pickDimensions[aria-pressed=true]{background:#dbecef;border-color:#76a5b2;color:#17495b} #pickPanel .pick-meta{font-size:10px;color:#426574;font-weight:600} #pickPanel .pick-caution{font-size:10px;color:#687782} @media(max-width:620px){#pickPanel button{min-height:38px} #pickPanel p{font-size:12px}}
 
 /* V3.2.0 — Preset-first workflow, terminology and exploded-view refinement */
-/* V3.2.3 — single-module exploded inspection, unified assembly workflow, report export, and EEC ITS visual identity */
+/* V3.2.4 — single-module exploded inspection, unified assembly workflow, report export, and EEC ITS visual identity */
 .controls .section-head h2{font-size:17px;color:#17364a}
 .parameter-group>summary{padding:12px 13px;font-size:13px}
 .parameter-title{font-size:13px;line-height:1.35}
@@ -1020,10 +1020,201 @@ footer{font-size:11px}
 
 <style>
 #projectValidation{border:2px solid #c51f2b;background:#fff4f4;padding:12px;border-radius:8px;margin-bottom:12px;font-size:14px;color:#821620}#projectValidation p{margin:5px 0}#projectValidationList{display:flex;flex-wrap:wrap;gap:5px}#projectValidationList button{color:#a71924;text-align:left;font-size:13px} [data-project-invalid]{outline:2px solid #c51f2b!important;background:#fff1f1!important}.project-invalid .visual-column{opacity:.48;pointer-events:none}.project-invalid .visual-column:before{content:'PRATINJAU TERAKHIR · INPUT TIDAK VALID';display:block;background:#c51f2b;color:white;font-weight:800;padding:8px}.project-invalid #workspacePanel [data-workspace-panel]:not([data-workspace-panel="engineering"]){opacity:.4;pointer-events:none}.project-invalid #railSupportBreakdown,.project-invalid #engineeringSummary,.project-invalid #engineeringCheckGrid,.project-invalid #windDemandValue,.project-invalid #windDemandNote{opacity:.35}.project-invalid #panel-engineering:before{content:'HASIL TERAKHIR · perbaiki input sebelum menggunakan hasil';display:block;color:#a71924;font-weight:800;padding:10px}.project-invalid #workspacePanel button[id^="drawingExport"],.project-invalid #exportEngineeringCsv{opacity:.4;pointer-events:none}
-</style></head>
+</style><style>
+
+/* =========================================================
+   V3.3.x — Engineering workspace redesign
+   Persistent sidebar · enlarged model viewport · unified inspection studio
+   ========================================================= */
+:root{--red:#c51f2b;--ink:#171717;--muted:#666b70;--line:#dedfe2;--bg:#f3f4f5;--white:#fff;--navy:#242424;--steel:#565b60;--green:#247647;--amber:#9a6500}
+html{scroll-behavior:smooth}
+body{background:#f3f4f5;color:#171717;font-size:14px}
+main{max-width:1880px;margin:0 auto;padding:18px 22px 38px}
+header{align-items:center;margin-bottom:15px}
+header h1{font-size:clamp(26px,2.6vw,36px);letter-spacing:-.9px}
+header p{font-size:13px;line-height:1.55}
+.kicker{font-size:10px;letter-spacing:1.6px}
+.workspace-jump{display:none!important}
+.layout{grid-template-columns:minmax(300px,340px) minmax(0,1fr);gap:18px;align-items:start}
+.controls{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:15px;border-radius:14px;border:1px solid #dedfe2;border-top:3px solid var(--red);box-shadow:0 8px 26px #00000008}
+.controls::-webkit-scrollbar{width:8px}
+.controls::-webkit-scrollbar-thumb{background:#c9cbd0;border-radius:20px}
+.controls .section-head{margin-bottom:12px}
+.controls .section-head h2{font-size:15px}
+.sidebar-workspace-nav{padding:12px 0 14px;margin:0 0 13px;border-bottom:1px solid #e6e6e8}
+.sidebar-nav-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 2px 9px}
+.sidebar-nav-heading span{font-size:10px;font-weight:850;letter-spacing:.12em;color:#202124}
+.sidebar-nav-heading small{font-size:10px;color:#85898e}
+.workspace-tabs{display:grid;grid-template-columns:1fr;gap:5px;padding:0;margin:0;border:0;overflow:visible}
+.workspace-tab{width:100%;min-width:0;min-height:42px;padding:9px 11px;display:flex;align-items:center;justify-content:space-between;gap:9px;text-align:left;border:1px solid transparent;border-radius:8px;background:transparent;color:#42464b;font-size:12.5px;font-weight:650;box-shadow:none;white-space:normal}
+.workspace-tab:hover{background:#fff7f7;border-color:#f1d7d9;color:#a71924;transform:none}
+.workspace-tab[aria-selected="true"]{background:#fff0f1;border-color:#f0d0d3;color:#a71924;box-shadow:inset 3px 0 0 var(--red)}
+.workspace-tab .tab-count{flex:0 0 auto;min-width:25px;text-align:center;padding:3px 5px;border-radius:5px;background:#f0f1f2;color:#777;font-size:9px;font-weight:800}
+.workspace-tab[aria-selected="true"] .tab-count{background:#fff;color:var(--red)}
+.controls .fieldset{padding:11px 10px 9px}
+.controls .field-row{grid-template-columns:minmax(0,1fr) 108px 30px;gap:7px}
+.controls .field-row label{font-size:12.5px;line-height:1.35}
+.controls .field-row input[type=number],.controls .field-row select{font-size:13px;min-height:38px}
+.controls .parameter-group>summary{font-size:13px;min-height:44px}
+.controls .group-note,.controls .hint,.controls .parameter-help{font-size:11.5px;line-height:1.55}
+.controls .quickstart-card{padding:13px}
+.visual-column{min-width:0;grid-template-rows:auto auto;gap:14px}
+.visual{min-height:0;padding:16px 17px 15px;border-radius:14px}
+.visual-top{align-items:center}
+.visual-top h2{font-size:18px}
+.visual-top p{font-size:12.5px;line-height:1.55;max-width:820px}
+#scene3d{height:clamp(500px,64vh,720px)}
+.viewer-wrap{margin-top:12px;border-radius:12px;background:linear-gradient(180deg,#fbfbfc,#eceef0)}
+.viewer-toolbar{gap:9px}
+.viewer-toolbar button{font-size:11.5px;min-height:38px}
+.quick-view-tools,.view-buttons{gap:6px}
+.viewer-insights{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.viewer-insight{padding:10px 11px}
+.viewer-insight span{font-size:9.5px}
+.viewer-insight strong{font-size:14px}
+.metrics{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.metric{padding:13px;border-radius:11px}
+.metric small{font-size:10px}
+.metric strong{font-size:23px}
+.metric em{font-size:10px}
+.workspace{margin-top:2px}
+.workspace-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:2px 1px 10px}
+.workspace-heading strong{font-size:11px;letter-spacing:.12em;color:#222}
+.workspace-heading span{font-size:12px;color:#6d7277}
+.workspace-glossary{margin-bottom:12px}
+.workspace-panels{margin-top:10px}
+.workspace-panels.inspection-active{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(320px,.82fr);grid-template-rows:auto auto;align-items:start;gap:14px}
+.workspace-panels.inspection-active #panel-exploded{grid-column:1;grid-row:1}
+.workspace-panels.inspection-active #panel-assembly{grid-column:2;grid-row:1}
+.workspace-panels.inspection-active #panel-construction{grid-column:1/-1;grid-row:2}
+.workspace-panels.inspection-active .workspace-panel{min-width:0;margin:0}
+#panel-exploded>.card,#panel-assembly>.card,#panel-construction>.card{height:100%;border-radius:13px}
+#panel-exploded .exploded-studio{padding:17px}
+#panel-exploded .exploded-head h2{font-size:20px;color:#1d1d1f}
+#panel-exploded .exploded-head p{font-size:12.5px;line-height:1.55;color:#555d63}
+#panel-exploded .exploded-toolbar{grid-template-columns:minmax(150px,1fr) minmax(150px,.85fr) auto;gap:9px}
+#panel-exploded .exploded-range,#panel-exploded .exploded-stage-control{font-size:11.5px}
+#panel-exploded .exploded-stage-control select{min-height:38px;font-size:12px}
+#panel-exploded .exploded-actions{gap:5px}
+#panel-exploded .exploded-actions button{font-size:11px;min-height:36px;padding:7px 8px}
+#panel-exploded #explodedCanvas{height:clamp(420px,55vh,620px)}
+#panel-exploded .exploded-view-hint{font-size:11px;line-height:1.5;text-align:justify}
+.exploded-timeline{margin:11px 0 12px;padding:11px 12px;border:1px solid #e0e1e3;border-radius:10px;background:#fafafa}
+.exploded-timeline-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:9px}
+.exploded-timeline-head strong{font-size:12px;color:#222}
+.exploded-timeline-head span{font-size:10.5px;color:#74797e;text-align:right}
+.exploded-timeline-steps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.exploded-timeline-steps button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;min-width:0;min-height:53px;padding:7px 8px;border:1px solid #e1e2e4;border-radius:7px;background:#fff;color:#42464b;text-align:left}
+.exploded-timeline-steps button b{font-size:9px;color:#a1a4a8;letter-spacing:.05em}
+.exploded-timeline-steps button span{font-size:10.5px;font-weight:700;line-height:1.25}
+.exploded-timeline-steps button[aria-current="step"]{border-color:#e6aeb3;background:#fff1f2;color:#a71924;box-shadow:inset 0 0 0 1px #f6d8db}
+.exploded-timeline-steps button[aria-current="step"] b{color:var(--red)}
+#panel-assembly .assembly-studio{padding:17px}
+#panel-assembly .assembly-head h2{font-size:19px}
+#panel-assembly .assembly-head p{font-size:12px;line-height:1.55;text-align:justify}
+#panel-assembly .component-inspector{width:100%;max-width:none}
+#panel-assembly .component-inspector>p{font-size:12px;line-height:1.55;text-align:justify}
+#panel-assembly .component-pick{padding:10px;min-height:44px}
+#panel-assembly .component-pick strong{font-size:12px}
+#panel-assembly .component-pick small{font-size:10.5px}
+#panel-assembly .component-detail p{font-size:12px;line-height:1.6;text-align:justify}
+#panel-construction .roof-construction{padding:17px}
+#panel-construction .construction-head h2{font-size:19px}
+#panel-construction .construction-head p{font-size:12.5px;line-height:1.55;text-align:justify}
+#panel-construction .construction-layout{grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:16px}
+#panel-construction #roofConstructionDrawing{width:100%;min-height:220px}
+.workspace-panel p,.detail-note,.construction-note{text-align:justify}
+.workspace-panel h2{color:#191919}
+.workspace-panel .card{border-radius:13px}
+.workspace-panel button{font-size:12px}
+.workspace-panel p{font-size:12.5px;line-height:1.6}
+.workspace-panel label{font-size:12px}
+.workspace-panel small{font-size:10.5px}
+.workspace-tab:focus-visible,.exploded-timeline-steps button:focus-visible{outline:2px solid #c51f2b;outline-offset:2px}
+button.primary,.assembly-primary{background:#c51f2b;border-color:#c51f2b;color:#fff}
+button.primary:hover,.assembly-primary:hover{background:#a71924;border-color:#a71924;color:#fff}
+.tag{background:#fff0f1;color:#a71924}
+.metric.red{border-top:3px solid #c51f2b}
+.metric.red strong{color:#c51f2b}
+@media(max-width:1250px){
+ .layout{grid-template-columns:minmax(280px,310px) minmax(0,1fr);gap:13px}
+ #scene3d{height:clamp(460px,58vh,650px)}
+ .workspace-panels.inspection-active{grid-template-columns:minmax(0,1fr) minmax(290px,.85fr)}
+ .exploded-timeline-steps button span{font-size:9.5px}
+}
+@media(max-width:980px){
+ main{padding:16px 12px 28px}
+ .layout{grid-template-columns:1fr;gap:13px}
+ .controls{position:static;order:2;max-height:none;overflow:visible}
+ .visual-column{order:1}
+ .sidebar-workspace-nav .workspace-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .workspace-panels.inspection-active{grid-template-columns:1fr}
+ .workspace-panels.inspection-active #panel-exploded,.workspace-panels.inspection-active #panel-assembly,.workspace-panels.inspection-active #panel-construction{grid-column:1;grid-row:auto}
+ #scene3d{height:clamp(390px,58vh,560px)}
+ #panel-exploded #explodedCanvas{height:clamp(390px,55vh,540px)}
+}
+@media(max-width:620px){
+ header{align-items:flex-start;flex-direction:column;gap:6px}
+ .visual{padding:12px}
+ .viewer-insights{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #scene3d{height:380px}
+ .viewer-toolbar{align-items:flex-start;flex-direction:column}
+ .view-buttons,.quick-view-tools{width:100%}
+ .quick-view-tools button,.camera-controls button,.zoom-controls button{min-height:38px}
+ .exploded-timeline-head{align-items:flex-start;flex-direction:column;gap:3px}
+ .exploded-timeline-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #panel-exploded .exploded-toolbar{grid-template-columns:1fr}
+ #panel-construction .construction-layout{grid-template-columns:1fr}
+ .workspace-heading{align-items:flex-start;flex-direction:column;gap:3px}
+}
+
+
+@media(max-width:980px){
+  .sidebar-workspace-nav{background:#fff;border:1px solid #e0e1e3;border-radius:12px;padding:12px;margin:0 0 13px}
+  .sidebar-workspace-nav .workspace-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+
+/* V3.3.x QA refinement: avoid duplicate sequence UI and empty construction-drawing space. */
+#panel-exploded .exploded-sequence{display:none!important}
+#panel-construction .construction-layout{align-items:start}
+#panel-construction .construction-drawing{align-self:start;height:fit-content}
+#panel-construction .construction-drawing svg{height:220px;min-height:220px}
+#panel-construction .construction-info>p,.workspace-panel p{text-align:left}
+header h1,.visual-top h2,.controls .section-head h2,.workspace-panel h2,.workspace-panel h3{color:#171717}
+.viewer-insight strong,.metric strong{color:#242424}
+.viewer-inspection-tools button[aria-pressed="true"],.layer-toggle.active{background:#202020;border-color:#202020;color:#fff}
+
+</style>
+<style>
+
+/* Construction inspection: use the full width for a readable section drawing and a two-column layer checklist. */
+#panel-construction .construction-layout{grid-template-columns:minmax(0,1fr);gap:12px}
+#panel-construction .construction-drawing{width:100%;height:auto}
+#panel-construction .construction-drawing svg{width:100%;height:auto;min-height:250px;max-height:360px}
+#panel-construction .construction-info{width:100%}
+#panel-construction .construction-info>p{font-size:13px;line-height:1.6}
+#panel-construction .construction-stack{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:620px){#panel-construction .construction-stack{grid-template-columns:1fr}}
+
+</style>
+<style>
+
+/* V3.3.1: secondary renderer status stays local to the Exploded 3D viewport. */
+.exploded-render-status{
+  position:absolute;left:12px;right:12px;bottom:12px;z-index:4;
+  padding:10px 12px;border:1px solid #e8c4a0;border-left:3px solid #b97722;
+  border-radius:8px;background:rgba(255,250,242,.96);color:#65461f;
+  font-size:12px;line-height:1.45;box-shadow:0 4px 14px #00000012;
+}
+.exploded-render-status[hidden]{display:none}
+
+</style>
+</head>
 <body><a class="skip-link" href="#scene3d">Lewati ke model 3D</a>
 <main>
-<header><div class="header-copy"><div class="kicker">ELECTRIC ENERGY CONVERSION LABORATORY · ITS</div><h1>PV Rooftop Mechanical Simulator</h1><p>PV Rooftop Mechanical Simulator · konfigurasi, inspeksi mekanis, dan dokumentasi sistem mounting.</p></div></header>
+<header><div class="header-copy"><div class="kicker">ELECTRIC ENERGY CONVERSION LABORATORY · ITS</div><h1>PV Rooftop Mechanical Simulator</h1><p>PV Rooftop Mechanical Simulator · V3.3.1 Renderer Stability Fix · konfigurasi, inspeksi mekanis, dan dokumentasi sistem mounting.</p></div></header>
 <nav class="workspace-jump" aria-label="Navigasi cepat"><a href="#modelPanel">Model 3D</a><a href="#parameterPanel">Parameter</a><a href="#workspacePanel">Workspace</a></nav><div class="layout">
 <section class="card controls" id="parameterPanel">
 <section id="projectValidation" role="alert" hidden><strong>Input tidak valid — hasil simulasi ditangguhkan</strong><p>Model dan hasil sebelumnya bukan hasil konfigurasi saat ini. Perbaiki input berikut untuk melanjutkan.</p><div id="projectValidationList"></div></section><div class="section-head"><h2>Parameter proyek</h2><span class="tag">PARAMETER AKTIF</span></div><details class="project-box" id="projectBox"><summary><span class="project-title">Proyek<small id="pmSummary">Proyek baru</small></span></summary><div class="project-body">
@@ -1457,9 +1648,21 @@ footer{font-size:11px}
 
 <div class="eng-footnote">Metode: pemeriksaan geometri dan konsistensi kuantitas menggunakan parameter model aktif; batas span, cantilever, tinggi dudukan, embedment, edge distance, dan engagement harus berasal dari datasheet atau desain proyek. Hasil tidak menggantikan perhitungan struktur, verifikasi sambungan, pemeriksaan waterproofing, maupun persetujuan engineer.</div>
 </section></div><div aria-labelledby="tab-inspection" class="workspace-panel" data-workspace-panel="inspection" hidden="" id="panel-exploded" role="tabpanel"><section class="card exploded-studio" id="explodedStudio" aria-labelledby="explodedTitle">
-<div class="exploded-head"><div><span class="exploded-kicker">ANIMASI URUTAN PEMASANGAN</span><h2 id="explodedTitle">Exploded 3D · Detail Satu Modul</h2><p>Inspeksi susunan mekanis pada satu modul PV dan area atap di sekitarnya. Animasi assembly hanya berjalan pada viewport ini.</p></div><span class="tag" id="explodedRoofTag">GENTENG · ASSEMBLY</span></div>
-<div class="exploded-toolbar"><label class="exploded-range" for="explodedAmount"><span><strong>Jarak pemisahan</strong><output id="explodedAmountOut">55%</output></span><input id="explodedAmount" type="range" min="0" max="100" step="1" value="55"></label><label class="exploded-stage-control" for="explodedStage"><span>Sorot komponen</span><select id="explodedStage"><option value="all">Semua lapisan</option><option value="structure">Struktur penumpu</option><option value="roof">Penutup atap</option><option value="attachment">Dudukan atap</option><option value="adapter">Bracket / penghubung</option><option value="rail">Rel aluminium</option><option value="module">Modul PV</option><option value="clamp">Penjepit &amp; baut</option></select></label><div class="exploded-actions"><button type="button" id="explodedZoomOut" aria-label="Perkecil Exploded 3D">− Zoom</button><button type="button" id="explodedZoomIn" aria-label="Perbesar Exploded 3D">+ Zoom</button><button type="button" id="explodedZoomFit">Fit</button><button class="primary" id="explodedPlay" type="button">▶ Animasi assembly</button><button id="explodedReset" type="button">Reset</button></div></div>
-<div class="exploded-viewport"><div class="exploded-canvas-wrap"><canvas id="explodedCanvas" role="img" tabindex="0" aria-label="Model exploded 3D PV rooftop dengan geometri dan detail mekanis yang sama dengan Main 3D View"></canvas><div class="exploded-canvas-badge">EXPLODED 3D · DETAIL MEKANIS AKTIF</div></div><div class="exploded-view-hint">Visualisasi menampilkan satu modul PV dengan area atap lokal di sekitarnya. Geser Jarak pemisahan untuk melihat sambungan; drag untuk pan dan scroll / pinch untuk zoom. Kamera hanya mendukung zoom dan pan agar inspeksi tetap stabil.</div></div>
+<div class="exploded-head"><div><span class="exploded-kicker">INSPEKSI MEKANIS · URUTAN PEMASANGAN</span><h2 id="explodedTitle">Exploded 3D &amp; Urutan Pemasangan</h2><p>Periksa satu modul PV beserta area atap lokal. Pilih tahapan pemasangan atau jalankan animasi pada viewport ini; Main 3D tetap menampilkan konfigurasi proyek lengkap.</p></div><span class="tag" id="explodedRoofTag">GENTENG · ASSEMBLY</span></div>
+<div class="exploded-toolbar"><label class="exploded-range" for="explodedAmount"><span><strong>Pemisahan komponen</strong><output id="explodedAmountOut">55%</output></span><input id="explodedAmount" type="range" min="0" max="100" step="1" value="55"></label><label class="exploded-stage-control" for="explodedStage"><span>Sorot komponen</span><select id="explodedStage"><option value="all">Semua lapisan</option><option value="structure">Struktur penumpu</option><option value="roof">Penutup atap</option><option value="attachment">Dudukan atap</option><option value="adapter">Bracket / penghubung</option><option value="rail">Rel aluminium</option><option value="module">Modul PV</option><option value="clamp">Penjepit &amp; baut</option></select></label><div class="exploded-actions"><button type="button" id="explodedZoomOut" aria-label="Perkecil Exploded 3D">− Zoom</button><button type="button" id="explodedZoomIn" aria-label="Perbesar Exploded 3D">+ Zoom</button><button type="button" id="explodedZoomFit">Fit</button><button class="primary" id="explodedPlay" type="button">▶ Animasi pemasangan</button><button id="explodedReset" type="button">Reset</button></div></div>
+<div class="exploded-timeline" aria-label="Urutan pemasangan komponen">
+  <div class="exploded-timeline-head"><strong>Urutan pemasangan</strong><span id="explodedTimelineStatus" aria-live="polite">Pilih tahap untuk meninjau pemasangan.</span></div>
+  <div class="exploded-timeline-steps">
+    <button type="button" data-ex-stage="structure" data-ex-amount="100" aria-current="false"><b>01</b><span>Struktur</span></button>
+    <button type="button" data-ex-stage="roof" data-ex-amount="84" aria-current="false"><b>02</b><span>Penutup atap</span></button>
+    <button type="button" data-ex-stage="attachment" data-ex-amount="68" aria-current="false"><b>03</b><span>Dudukan atap</span></button>
+    <button type="button" data-ex-stage="adapter" data-ex-amount="52" aria-current="false"><b>04</b><span>Adapter</span></button>
+    <button type="button" data-ex-stage="rail" data-ex-amount="36" aria-current="false"><b>05</b><span>Rel</span></button>
+    <button type="button" data-ex-stage="module" data-ex-amount="18" aria-current="false"><b>06</b><span>Modul PV</span></button>
+    <button type="button" data-ex-stage="clamp" data-ex-amount="0" aria-current="false"><b>07</b><span>Clamp &amp; baut</span></button>
+  </div>
+</div>
+<div class="exploded-viewport"><div class="exploded-canvas-wrap"><canvas id="explodedCanvas" role="img" tabindex="0" aria-label="Model exploded 3D PV rooftop dengan geometri dan detail mekanis yang sama dengan Main 3D View"></canvas><div id="explodedRenderStatus" class="exploded-render-status" role="status" hidden></div><div class="exploded-canvas-badge">EXPLODED 3D · DETAIL MEKANIS AKTIF</div></div><div class="exploded-view-hint">Visualisasi menampilkan satu modul PV dengan area atap lokal di sekitarnya. Geser Jarak pemisahan untuk melihat sambungan; drag untuk pan dan scroll / pinch untuk zoom. Kamera hanya mendukung zoom dan pan agar inspeksi tetap stabil.</div></div>
 <div class="exploded-lower" aria-hidden="true"><div class="exploded-component-card"><div class="exploded-subhead"><strong>Komponen assembly</strong><span id="explodedPartCount">7 kelompok</span></div><div class="exploded-component-list" id="explodedComponentList"></div></div><aside class="exploded-detail" aria-live="polite"><span class="exploded-detail-kicker" id="explodedDetailCategory">COMPONENT INSPECTION</span><h3 id="explodedDetailTitle">Pilih komponen</h3><p id="explodedDetailRole">Pilih salah satu komponen pada diagram untuk melihat fungsi dan hubungan mekanisnya.</p><div class="exploded-detail-row"><strong>Sambungan</strong><span id="explodedDetailConnection">—</span></div><div class="exploded-detail-row"><strong>Pemeriksaan</strong><span id="explodedDetailChecks">—</span></div><div class="exploded-detail-meta" id="explodedDetailMeta">Dimensi modul mengikuti parameter aktif.</div>
 <div class="exploded-spec-library">
  <div class="exploded-spec-head"><strong>Data komponen referensi</strong><span id="explodedSpecTag">PROFIL REFERENSI</span></div>
@@ -2390,7 +2593,9 @@ function draw3D(d,targetCanvas=sceneCanvas,targetState=viewerState,syncCompariso
   const targetCtx=canvas.getContext('2d');
   if(!targetCtx){if(canvas===sceneCanvas)window.pvSceneStatus('Canvas tidak tersedia','Browser tidak dapat membuka Canvas 2D. Coba browser lain atau muat ulang.');return false;}
   const cssW=Math.max(120,rect.width),cssH=Math.max(120,rect.height);
-  const ratio=Math.min(window.devicePixelRatio||1,cssW<650?1.5:2,Math.sqrt(1800000/(cssW*cssH)));
+  const interactivePreview=!!(state.dragging||state.previewRender);
+  const pixelBudget=interactivePreview?640000:1350000;
+  const ratio=Math.min(window.devicePixelRatio||1,interactivePreview?1:(cssW<650?1.2:1.4),Math.sqrt(pixelBudget/(cssW*cssH)));
   if(canvas.width!==Math.round(cssW*ratio)||canvas.height!==Math.round(cssH*ratio)){
     canvas.width=Math.round(cssW*ratio);canvas.height=Math.round(cssH*ratio);
   }
@@ -2401,6 +2606,8 @@ function draw3D(d,targetCanvas=sceneCanvas,targetState=viewerState,syncCompariso
 
   // Neutral viewport background; focus inspection uses a quieter contrast.
   const focusInspection=!!(state.clampFocusMode||state.mountingFocusMode);
+  // Interactive preview lowers tessellation and backing resolution only while the camera moves.
+  // Full detail is restored on pointer/touch/wheel idle, preserving close-up inspection quality.
   const grad=ctx.createLinearGradient(0,0,0,h);
   if(focusInspection){grad.addColorStop(0,'#fbfcfd');grad.addColorStop(1,'#f2f5f7');}
   else{grad.addColorStop(0,'#f8fafb');grad.addColorStop(1,'#e9edf0');}
@@ -2443,9 +2650,18 @@ function draw3D(d,targetCanvas=sceneCanvas,targetState=viewerState,syncCompariso
   const faces=[],overlayLines=[],overlayDots=[];
   const measuring=canvas===sceneCanvas&&measureState.active;
   const picking=canvas===sceneCanvas&&(directPick.active||measuring);
-  let group=null,selectedGroup=null,currentRole='scene';
-  function mark(kind,id,name,info,center=null,dims=[],index=0){currentRole=kind;group=picking?{kind,id,name,info,center,dims,index}:null;if(group&&group.id===directPick.selected)selectedGroup=group;}
-  function included(){return !picking||!directPick.isolated||!directPick.selected||group?.id===directPick.selected;}
+  const highDetail=!interactivePreview&&(state.zoom>=1.45||focusInspection||picking||measuring);
+  let group=null,selectedGroup=null,currentRole='scene',currentCulled=false;
+  function mark(kind,id,name,info,center=null,dims=[],index=0){
+    currentRole=kind;group=picking?{kind,id,name,info,center,dims,index}:null;
+    currentCulled=false;
+    if(highDetail&&center){
+      const q=project(center),margin=150;
+      currentCulled=q.x < -margin||q.x > w+margin||q.y < -margin||q.y > h+margin;
+    }
+    if(group&&group.id===directPick.selected)selectedGroup=group;
+  }
+  function included(){return !currentCulled&&(!picking||!directPick.isolated||!directPick.selected||group?.id===directPick.selected);}
   function explodedRoleGroup(role){return role==='moduleTop'?'module':role==='bracket'?'attachment':role==='splice'?'rail':role;}
   function explodedRoleOpacity(role){if(!state.explodedMode||state.explodedFocus==='all')return 1;return explodedRoleGroup(role)===state.explodedFocus?1:.17;}
 
@@ -2457,6 +2673,7 @@ function draw3D(d,targetCanvas=sceneCanvas,targetState=viewerState,syncCompariso
     faces.push({points:projected,depth,fill,stroke,lineWidth,group,role:currentRole,...(measuring?{world:points}: {})});
   }
   function box(x,y,z,dx,dy,dz,fill,stroke='#6e777f'){
+    if(!included())return;
     const a=[x,y,z],b=[x+dx,y,z],c=[x+dx,y+dy,z],dd=[x,y+dy,z];
     const A=[x,y,z+dz],B=[x+dx,y,z+dz],C=[x+dx,y+dy,z+dz],D=[x,y+dy,z+dz];
     face([A,B,C,D],fill,stroke,.8);
@@ -2492,6 +2709,7 @@ function draw3D(d,targetCanvas=sceneCanvas,targetState=viewerState,syncCompariso
   const vNorm=a=>{const l=vLen(a)||1;return vMul(a,1/l)};
   const vCross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
   function orientedBox(center,axisX,axisY,axisZ,sx,sy,sz,fill,stroke='#52616c'){
+    if(!included())return;
     const X=vNorm(axisX),Y=vNorm(axisY),Z=vNorm(axisZ),hx=sx/2,hy=sy/2,hz=sz/2;
     const p=(x,y,z)=>vAdd(center,vAdd(vMul(X,x),vAdd(vMul(Y,y),vMul(Z,z))));
     const a=p(-hx,-hy,-hz),b=p(hx,-hy,-hz),c=p(hx,hy,-hz),d0=p(-hx,hy,-hz);
@@ -2511,17 +2729,23 @@ function draw3D(d,targetCanvas=sceneCanvas,targetState=viewerState,syncCompariso
     for(const sign of [-1,1]){
       const flangeCenter=vAdd(center,vMul(N,sign*(height/2-thickness/2)));
       orientedBox(flangeCenter,L,T,N,length,width,thickness,shade(fill,1.08),'#526975');
-      const lipCenter=vAdd(center,vAdd(vMul(T,width/2-thickness/2),vMul(N,sign*(height/2-.020))));
-      orientedBox(lipCenter,L,T,N,length,thickness,.040,shade(fill,.92),'#4b606c');
+      if(highDetail&&!interactivePreview){
+        const lipCenter=vAdd(center,vAdd(vMul(T,width/2-thickness/2),vMul(N,sign*(height/2-.020))));
+        orientedBox(lipCenter,L,T,N,length,thickness,.040,shade(fill,.92),'#4b606c');
+      }
     }
   }
   function beamBetween(a,b,width,height,fill,stroke='#4b5963'){
+    if(!included())return;
     const axis=vNorm(vSub(b,a)),len=vLen(vSub(b,a));
     const ref=Math.abs(axis[2])<.85?[0,0,1]:[0,1,0];
     const u=vNorm(vCross(axis,ref)),v=vNorm(vCross(axis,u));
     orientedBox(vMul(vAdd(a,b),.5),axis,u,v,len,width,height,fill,stroke);
   }
   function cylinderBetween(a,b,radius,fill,segments=12,stroke='#46525b'){
+    if(!included())return;
+    if(interactivePreview)segments=Math.min(segments,6);
+    else if(!highDetail)segments=Math.min(segments,8);
     const axis=vNorm(vSub(b,a)),ref=Math.abs(axis[2])<.85?[0,0,1]:[0,1,0];
     const u=vNorm(vCross(axis,ref)),v=vNorm(vCross(axis,u));
     const ra=[],rb=[];
@@ -2531,6 +2755,7 @@ function draw3D(d,targetCanvas=sceneCanvas,targetState=viewerState,syncCompariso
     for(let i=0;i<segments;i++){const j=(i+1)%segments;face([ra[i],ra[j],rb[j],rb[i]],shade(fill,.88+(i%2)*.08),stroke,.3);}
   }
   function hexPrism(center,axis,radius,length,fill,stroke='#46525b'){
+    if(!included())return;
     const n=vNorm(axis),ref=Math.abs(n[2])<.85?[0,0,1]:[0,1,0],u=vNorm(vCross(n,ref)),v=vNorm(vCross(n,u));
     const a=[],b=[];
     for(let i=0;i<6;i++){const t=Math.PI/6+i*Math.PI/3,off=vAdd(vMul(u,radius*Math.cos(t)),vMul(v,radius*Math.sin(t)));a.push(vSub(center,vMul(n,length/2)).map((q,k)=>q+off[k]));b.push(vAdd(vAdd(center,vMul(n,length/2)),off));}
@@ -2642,11 +2867,10 @@ function draw3D(d,targetCanvas=sceneCanvas,targetState=viewerState,syncCompariso
       for(let x=.15;x<d.roofL;x+=rafterSpacing)rafterXs.add(Math.round(x*1000)/1000);
       if(d.direction==='perpendicular')d.supportLines.forEach(x=>{if(x>=0&&x<=d.roofL)rafterXs.add(Math.round(x*1000)/1000);});
       for(const x of rafterXs){
-        const seg=.45;
-        for(let y=0;y<d.roofW;y+=seg){
-          const len=Math.min(seg,d.roofW-y),ym=y+len/2;
-          box(x-.037,y,roofZ(d,ym)-.17,.075,len+.012,.13,'#987553','#72563c');
-        }
+        // One sloped beam per rafter. The previous .45 m segmentation produced many
+        // overlapping boxes and six faces per segment without adding useful detail.
+        const centre=roofPoint(x,d.roofW/2,-.17);
+        orientedBox(centre,X,rb.t,rb.n,.075,d.roofW,.13,'#987553','#72563c');
       }
       // Reng / battens run across the rafters.
       const rengSpacing=.34;
@@ -2699,7 +2923,8 @@ function draw3D(d,targetCanvas=sceneCanvas,targetState=viewerState,syncCompariso
   // Roof covering: curved interlocking clay/concrete tiles or trapezoidal metal sheet.
   if(layerVisible('roof',state)){
     if(d.roofType==='genteng'){
-      const tileW=d.tileWidth,tileD=d.tileLength,stripCount=d.tileProfile==='wave'?4:1;
+      const tileW=d.tileWidth,tileD=d.tileLength;
+      const stripCount=d.tileProfile==='wave'?(interactivePreview?1:(highDetail?4:2)):1;
       const hookCutouts=layerVisible('roofDetails',state)?d.bracketPoints.map(bp=>({x:bp.x,y:modulePoint(bp.x,bp.y,railZ)[1]})):[];
       let row=0;
       for(let y=-.08;y<d.roofW;y+=tileD*.82,row++){
@@ -2746,14 +2971,14 @@ function draw3D(d,targetCanvas=sceneCanvas,targetState=viewerState,syncCompariso
         if(t<.64)return ribH*(.64-t)/.12;
         return 0;
       }
-      const step=pitch/8;
+      const profileDivisions=interactivePreview?3:(highDetail?8:4),step=pitch/profileDivisions;
       for(let x=0;x<d.roofL;x+=step){
         const x2=Math.min(d.roofL,x+step);
         const z1=ribHeight(x),z2=ribHeight(x2);
         face([
           roofPoint(x,0,.018+z1+sheetGauge),roofPoint(x2,0,.018+z2+sheetGauge),
           roofPoint(x2,d.roofW,.018+z2+sheetGauge),roofPoint(x,d.roofW,.018+z1+sheetGauge)
-        ],(Math.round(x/step)%8===2)?'#9aa8b2':'#8796a1','#667783',.4);
+        ],(Math.round(x/step)%profileDivisions===Math.floor(profileDivisions*.25))?'#9aa8b2':'#8796a1','#667783',.4);
       }
       // Sheet seams and visible washer-head screw lines at support positions.
       for(let x=.0;x<=d.roofL;x+=1.0){
@@ -2784,7 +3009,11 @@ function draw3D(d,targetCanvas=sceneCanvas,targetState=viewerState,syncCompariso
         const zc=d.seamHeight/2;
         const c=[x,d.roofW/2,roofZ(d,d.roofW/2)+zc];
         // Two alternative generic seam profiles: mechanically folded double-lock or snap-lock return.
-        if(d.seamProfile==='snap-lock'){
+        if(!highDetail){
+          // At overview scale the seam is represented by one continuous raised rib.
+          // The folded return geometry is restored when the user zooms in to inspect it.
+          orientedBox([x,d.roofW/2,roofZ(d,d.roofW/2)+zc],roofT,[1,0,0],roofN,d.roofW,d.seamWidth*.72,d.seamHeight,'#788b98','#526674');
+        }else if(d.seamProfile==='snap-lock'){
           orientedBox([x-d.seamWidth*.34,d.roofW/2,roofZ(d,d.roofW/2)+zc],roofT,[1,0,0],roofN,d.roofW,.006,d.seamHeight*.86,'#788b98','#526674');
           orientedBox([x+d.seamWidth*.34,d.roofW/2,roofZ(d,d.roofW/2)+zc],roofT,[1,0,0],roofN,d.roofW,.006,d.seamHeight*.86,'#788b98','#526674');
           for(const side of [-1,1]){
@@ -2809,7 +3038,7 @@ function draw3D(d,targetCanvas=sceneCanvas,targetState=viewerState,syncCompariso
         const bottomCentre=vAdd(centre,vMul(rb.n,-(d.sandwichTopSkinThickness+d.sandwichCoreThickness+d.sandwichBottomSkinThickness/2)));
         orientedBox(bottomCentre,X,rb.t,rb.n,d.roofL,d.roofW,d.sandwichBottomSkinThickness,'#8799a4','#536875');
       }
-      const step=d.sandwichRibPitch/8;
+      const profileDivisions=interactivePreview?3:(highDetail?8:4),step=d.sandwichRibPitch/profileDivisions;
       for(let x=0;x<d.roofL;x+=step){
         const x2=Math.min(d.roofL,x+step);
         const z1=sandwichRibOffset(d,x)+d.sandwichTopSkinThickness;
@@ -2845,6 +3074,7 @@ function draw3D(d,targetCanvas=sceneCanvas,targetState=viewerState,syncCompariso
     hexPrism(vAdd(surface,vMul(n,.006)),n,headRadius,.006,'#77858e','#46535d');
   }
   function slotMark(center,axisA,axisB,length,width,color='#596873'){
+    if(!included())return;
     const aAxis=vNorm(axisA),bAxis=vNorm(axisB);
     const a1=vAdd(vSub(center,vMul(aAxis,length/2)),vMul(bAxis,width/2));
     const b1=vAdd(vAdd(center,vMul(aAxis,length/2)),vMul(bAxis,width/2));
@@ -2931,6 +3161,29 @@ function draw3D(d,targetCanvas=sceneCanvas,targetState=viewerState,syncCompariso
   }
   function drawStandingSeamClamp(base,railPoint,partIndex=0){
     const spec=MC_ROOF.attachment||{};
+    if(!highDetail){
+      const seamTop=vAdd(base,vMul(rb.n,d.seamHeight));
+      const jawX=d.seamWidth/2+(spec.jawThickness||.018)/2;
+      mark('attachment',`seam-clamp-${partIndex}`,'Standing seam clamp assembly',`Seam ${fmt(d.seamWidth*1000,0)} × ${fmt(d.seamHeight*1000,0)} mm · visual overview`,base);
+      for(const side of [-1,1]){
+        const jawCenter=vAdd(base,vAdd(vMul(X,side*jawX),vMul(rb.n,d.seamHeight*(spec.jawHeightFactor||.46))));
+        orientedBox(jawCenter,X,rb.t,rb.n,spec.jawThickness||.018,spec.jawDepth||.082,d.seamHeight*(spec.jawHeightFactor||.72),'#82939e','#4a606d');
+      }
+      const bridge=vAdd(seamTop,vMul(rb.n,.010)),bridgeSize=spec.bridge||[.132,.090,.012];
+      orientedBox(bridge,X,rb.t,rb.n,...bridgeSize,'#aebbc4','#506572');
+      for(const dx of (spec.boltOffsets||[-.041,.041])){
+        const top=vAdd(bridge,vAdd(vMul(X,dx),vMul(rb.n,.009)));
+        hexPrism(top,rb.n,(spec.boltDiameter||.007)*.9,.008,'#77858e','#46535d');
+      }
+      const adapter=vSub(railPoint,vMul(mb.n,.028));
+      beamBetween(vAdd(bridge,vMul(rb.n,.018)),adapter,spec.adapterLinkWidth||.052,spec.adapterLinkThickness||.009,'#8798a3','#4c626f');
+      const seat=vSub(railPoint,vMul(mb.n,.026));
+      mark('adapter',`rail-saddle-${partIndex}`,'Rail saddle / adapter','Visual overview',seat);
+      orientedBox(seat,X,mb.t,mb.n,.112,.070,.009,'#b9c4cb','#586873');
+      const tHead=vSub(railPoint,vMul(mb.n,.011));
+      orientedBox(tHead,X,mb.t,mb.n,.026,.024,.004,'#d0a14b','#76551e');
+      return;
+    }
     const seamTop=vAdd(base,vMul(rb.n,d.seamHeight));
     const jawX=d.seamWidth/2+(spec.jawThickness||.018)/2;
     mark('attachment',`seam-jaws-${partIndex}`,'Opposing seam clamp jaws',`Seam ${fmt(d.seamWidth*1000,0)} × ${fmt(d.seamHeight*1000,0)} mm · jaw ${fmt((spec.jawThickness||.018)*1000,0)} mm`,base);
@@ -2978,6 +3231,37 @@ function draw3D(d,targetCanvas=sceneCanvas,targetState=viewerState,syncCompariso
   }
   function drawSandwichAttachment(base,railPoint,partIndex=0){
     const spec=MC_ROOF.attachment||{},gasketSize=spec.gasket||[.150,.115,.004],plateSize=spec.spreaderPlate||[.165,.125,.010];
+    if(!highDetail){
+      const gasket=vAdd(base,vMul(rb.n,.003));
+      mark('attachment',`sandwich-gasket-${partIndex}`,'EPDM isolation gasket',`${fmt(gasketSize[0]*1000,0)} × ${fmt(gasketSize[1]*1000,0)} mm · visual overview`,gasket);
+      orientedBox(gasket,X,rb.t,rb.n,...gasketSize,'#263b43','#172b32');
+      const plate=vAdd(base,vMul(rb.n,.010));
+      mark('attachment',`sandwich-spreader-${partIndex}`,'Spreader plate',`${fmt(plateSize[0]*1000,0)} × ${fmt(plateSize[1]*1000,0)} mm · visual overview`,plate);
+      orientedBox(plate,X,rb.t,rb.n,...plateSize,'#aebbc3','#536875');
+      const offsets=fastenerOffsets(d.fastenersPerBracket,.075,.045);
+      mark('attachment',`sandwich-limiters-${partIndex}`,'Compression limiter + long screw set',`${offsets.length} fixing points · simplified overview`,plate);
+      offsets.forEach(([dx,dy])=>{
+        const qBase=vAdd(base,vAdd(vMul(X,dx),vMul(rb.t,dy)));
+        const sleeveTop=vSub(qBase,vMul(rb.n,d.sandwichTopSkinThickness));
+        const sleeveBottom=vSub(qBase,vMul(rb.n,d.sandwichTopSkinThickness+d.sandwichCoreThickness+sandwichRibOffset(d,base[0])));
+        cylinderBetween(sleeveTop,sleeveBottom,d.sandwichLimiterDiameter/2,'#82939d',8,'#4b606b');
+        const boltEnd=vAdd(qBase,vMul(rb.n,.022));
+        cylinderBetween(sleeveBottom,boltEnd,.0045,'#68757f',8,'#46535d');
+        hexPrism(vAdd(boltEnd,vMul(rb.n,.004)),rb.n,(spec.screwDiameter||.008)*.9,.006,'#77858e','#46535d');
+      });
+      const head=vSub(railPoint,vMul(mb.n,.030)),foot=vAdd(plate,vMul(rb.n,.020));
+      beamBetween(foot,head,.052,.012,'#8496a1','#4c626f');
+      for(const side of [-1,1]){
+        const a=vAdd(foot,vMul(X,side*.026)),b=vAdd(head,vMul(X,side*.026)),c=vAdd(foot,vAdd(vMul(X,side*.060),vMul(rb.t,.040)));
+        face([a,b,c],'#9eabb3','#52616b',.55);
+      }
+      const seat=vSub(railPoint,vMul(mb.n,.026));
+      mark('adapter',`rail-saddle-${partIndex}`,'Rail saddle / adapter','Visual overview',seat);
+      orientedBox(seat,X,mb.t,mb.n,.112,.070,.009,'#b9c4cb','#586873');
+      const tHead=vSub(railPoint,vMul(mb.n,.011));
+      orientedBox(tHead,X,mb.t,mb.n,.026,.024,.004,'#d0a14b','#76551e');
+      return;
+    }
     const gasket=vAdd(base,vMul(rb.n,.003));
     mark('attachment',`sandwich-gasket-${partIndex}`,'EPDM isolation gasket',`${fmt(gasketSize[0]*1000,0)} × ${fmt(gasketSize[1]*1000,0)} × ${fmt(gasketSize[2]*1000,1)} mm`,gasket);
     orientedBox(gasket,X,rb.t,rb.n,...gasketSize,'#263b43','#172b32');
@@ -3229,8 +3513,9 @@ function draw3D(d,targetCanvas=sceneCanvas,targetState=viewerState,syncCompariso
   // Normal mode keeps PV panels opaque; focus mode uses a ghost panel so under-panel hardware is inspectable.
   const faceLayerRank=f=>f.role==='moduleTop'||f.role==='module'?1:f.role==='clamp'?2:0;
   faces.sort((a,b)=>faceLayerRank(a)-faceLayerRank(b)||a.depth-b.depth);
+  const useRoleOpacity=!!(state.explodedMode&&state.explodedFocus!=='all');
   for(const f of faces){
-    ctx.save();ctx.globalAlpha=explodedRoleOpacity(f.role);
+    if(useRoleOpacity){ctx.save();ctx.globalAlpha=explodedRoleOpacity(f.role);}
     ctx.beginPath();
     ctx.moveTo(f.points[0].x,f.points[0].y);
     for(let i=1;i<f.points.length;i++)ctx.lineTo(f.points[i].x,f.points[i].y);
@@ -3238,12 +3523,15 @@ function draw3D(d,targetCanvas=sceneCanvas,targetState=viewerState,syncCompariso
     ctx.closePath();ctx.fillStyle=f.fill;ctx.fill();
     if(chosen){ctx.fillStyle='rgba(16,151,170,.28)';ctx.fill();}
     if(f.stroke&&f.lineWidth>0){ctx.strokeStyle=chosen?'#087e91':f.stroke;ctx.lineWidth=chosen?Math.max(1,f.lineWidth):f.lineWidth;ctx.stroke();}
-    ctx.restore();
+    if(useRoleOpacity)ctx.restore();
   }
 
   // In normal mode, clip lines hidden by opaque PV glass. During hardware focus, let the
   // rail/bracket details show through the translucent module ghost.
-  const moduleOccluders=focusInspection?[]:faces.filter(f=>f.role==='moduleTop');
+  const moduleOccluders=focusInspection?[]:faces.filter(f=>f.role==='moduleTop').map(f=>{
+    const xs=f.points.map(p=>p.x),ys=f.points.map(p=>p.y);
+    return {...f,minX:Math.min(...xs),maxX:Math.max(...xs),minY:Math.min(...ys),maxY:Math.max(...ys)};
+  });
   function triangleDepthAt(px,py,a,b,c){
     const den=(b.y-c.y)*(a.x-c.x)+(c.x-b.x)*(a.y-c.y);
     if(Math.abs(den)<1e-8)return null;
@@ -3256,6 +3544,9 @@ function draw3D(d,targetCanvas=sceneCanvas,targetState=viewerState,syncCompariso
   function moduleDepthAt(px,py){
     let nearest=-Infinity;
     for(const f of moduleOccluders){
+      // Most structural lines lie outside the PV footprint. Bounding-box rejection avoids
+      // triangle barycentric math for those points while keeping the exact occlusion test.
+      if(px<f.minX-1||px>f.maxX+1||py<f.minY-1||py>f.maxY+1)continue;
       const pts=f.points;
       for(let i=1;i<pts.length-1;i++){
         const z=triangleDepthAt(px,py,pts[0],pts[i],pts[i+1]);
@@ -3267,12 +3558,18 @@ function draw3D(d,targetCanvas=sceneCanvas,targetState=viewerState,syncCompariso
   function strokeVisibleLine(item){
     const dx=item.B.x-item.A.x,dy=item.B.y-item.A.y,len=Math.hypot(dx,dy);
     const selfVisible=item.role==='module'||item.role==='clamp';
-    const steps=Math.max(1,Math.ceil(len/4));
+    if(selfVisible||moduleOccluders.length===0){
+      ctx.beginPath();ctx.moveTo(item.A.x,item.A.y);ctx.lineTo(item.B.x,item.B.y);
+      ctx.strokeStyle=item.color;ctx.lineWidth=item.width;ctx.lineCap='round';ctx.stroke();return;
+    }
+    const steps=Math.max(1,Math.ceil(len/(interactivePreview?16:8)));
     let runStart=null;
     const drawRun=(t0,t1)=>{
       if(t1-t0<1e-5)return;
       ctx.beginPath();ctx.moveTo(item.A.x+dx*t0,item.A.y+dy*t0);ctx.lineTo(item.A.x+dx*t1,item.A.y+dy*t1);
-      ctx.save();ctx.globalAlpha=explodedRoleOpacity(item.role);ctx.strokeStyle=item.color;ctx.lineWidth=item.width;ctx.lineCap='round';ctx.stroke();ctx.restore();
+      if(useRoleOpacity){ctx.save();ctx.globalAlpha=explodedRoleOpacity(item.role);}
+      ctx.strokeStyle=item.color;ctx.lineWidth=item.width;ctx.lineCap='round';ctx.stroke();
+      if(useRoleOpacity)ctx.restore();
     };
     for(let i=0;i<steps;i++){
       const t0=i/steps,t1=(i+1)/steps,tm=(t0+t1)/2;
@@ -3290,7 +3587,9 @@ function draw3D(d,targetCanvas=sceneCanvas,targetState=viewerState,syncCompariso
   overlayDots.sort((a,b)=>a.depth-b.depth);
   for(const item of overlayDots){
     ctx.beginPath();ctx.arc(item.q.x,item.q.y,item.r,0,Math.PI*2);
-    ctx.save();ctx.globalAlpha=explodedRoleOpacity(item.role);ctx.fillStyle=item.color;ctx.fill();ctx.strokeStyle=item.stroke;ctx.lineWidth=item.lineWidth||.55;ctx.stroke();ctx.restore();
+    if(useRoleOpacity){ctx.save();ctx.globalAlpha=explodedRoleOpacity(item.role);}
+    ctx.fillStyle=item.color;ctx.fill();ctx.strokeStyle=item.stroke;ctx.lineWidth=item.lineWidth||.55;ctx.stroke();
+    if(useRoleOpacity)ctx.restore();
   }
 
   // : conceptual load-path arrows. They show sequence/direction only, never force magnitude.
@@ -3397,7 +3696,7 @@ function draw3D(d,targetCanvas=sceneCanvas,targetState=viewerState,syncCompariso
   ctx.textAlign='left';
   if(canvas===sceneCanvas){syncQuickView();window.pvSceneDone();}
 
-  if(canvas===sceneCanvas && syncComparison && typeof drawComparisonStudio==='function' && $('compareStudio') && !document.getElementById('panel-compare')?.hidden) drawComparisonStudio(d,true);
+  if(canvas===sceneCanvas && syncComparison && !interactivePreview && typeof drawComparisonStudio==='function' && $('compareStudio') && !document.getElementById('panel-compare')?.hidden) drawComparisonStudio(d,true);
 }
 function y0Safe(y,roofW){return Math.max(0,y);}
 function y1Safe(y,tileD,roofW){return Math.min(roofW,y+tileD);}
@@ -3405,11 +3704,34 @@ function y1Safe(y,tileD,roofW){return Math.min(roofW,y+tileD);}
 // Camera controls: preserve the V2 orbit feel, add cursor-centred detail zoom and pan.
 let cameraFramePending=false;
 function safeMainRender(){
+  let d;
+  // Main 3D and Exploded 3D are independent viewports. A failure in the
+  // secondary inspection renderer must never blank the primary project model.
   try {
-    const d=getData();draw3D(d);
-    const explodedPanel=$('panel-exploded');
-    if(explodedPanel&&!explodedPanel.hidden)drawExplodedCanvas(d);
-  } catch(err){console.error(err);window.pvSceneStatus('Model 3D gagal dirender','Tekan Muat ulang model 3D untuk mencoba kembali.');}
+    d=getData();
+    draw3D(d);
+  } catch(err) {
+    console.error('Main 3D renderer:',err);
+    window.pvSceneStatus('Model 3D gagal dirender','Renderer utama mengalami kendala. Coba Muat ulang model 3D.');
+    return false;
+  }
+
+  const explodedPanel=$('panel-exploded');
+  const explodedRenderer=window.PV_MECH_drawExplodedCanvas;
+  if(!viewerState.dragging&&!viewerState.previewRender&&explodedPanel&&!explodedPanel.hidden&&typeof explodedRenderer==='function'){
+    try {
+      explodedRenderer(d);
+    } catch(err) {
+      // Keep Main 3D available. Report only inside the secondary viewport.
+      console.error('Exploded 3D renderer:',err);
+      const status=$('explodedRenderStatus');
+      if(status){
+        status.hidden=false;
+        status.textContent='Exploded 3D belum berhasil diperbarui. Main 3D tetap aktif; coba pilih ulang tahap inspeksi.';
+      }
+    }
+  }
+  return true;
 }
 function scheduleCameraRender(){if(cameraFramePending)return;cameraFramePending=true;requestAnimationFrame(()=>{cameraFramePending=false;safeMainRender();});}
 function resize3D(){scheduleCameraRender();}
@@ -3436,6 +3758,12 @@ function syncRoofMarkerToggle(){
 }
 let quickPanEnabled=false;
 
+let cameraPreviewTimer=null;
+function beginCameraPreview(){
+  viewerState.previewRender=true;
+  if(cameraPreviewTimer)clearTimeout(cameraPreviewTimer);
+  cameraPreviewTimer=setTimeout(()=>{viewerState.previewRender=false;scheduleCameraRender();},140);
+}
 function zoomAt(nextZoom,clientX=null,clientY=null,defer=false){
   const rect=sceneCanvas.getBoundingClientRect();
   const w=Math.max(120,rect.width),h=Math.max(120,rect.height);
@@ -3448,7 +3776,8 @@ function zoomAt(nextZoom,clientX=null,clientY=null,defer=false){
   viewerState.panX=px-originX-(px-originX-viewerState.panX)*ratio;
   viewerState.panY=py-originY-(py-originY-viewerState.panY)*ratio;
   viewerState.zoom=next;
-  if(defer)scheduleCameraRender();else draw3D(getData());
+  if(defer)beginCameraPreview();
+  scheduleCameraRender();
 }
 function focusZoom(nextZoom,clientX,clientY){
   const rect=sceneCanvas.getBoundingClientRect();
@@ -3486,13 +3815,13 @@ sceneCanvas.addEventListener('pointermove',e=>{
   }
   scheduleCameraRender();
 });
-sceneCanvas.addEventListener('pointerup',e=>{viewerState.dragging=false;if(e.pointerType!=='touch'&&pickPointerStart&&Math.hypot(e.clientX-pickPointerStart.x,e.clientY-pickPointerStart.y)<5&&!quickPanEnabled)pickAt(e.clientX,e.clientY);pickPointerStart=null;});
-sceneCanvas.addEventListener('pointercancel',()=>{viewerState.dragging=false;});
+sceneCanvas.addEventListener('pointerup',e=>{viewerState.dragging=false;if(e.pointerType!=='touch'&&pickPointerStart&&Math.hypot(e.clientX-pickPointerStart.x,e.clientY-pickPointerStart.y)<5&&!quickPanEnabled)pickAt(e.clientX,e.clientY);pickPointerStart=null;scheduleCameraRender();});
+sceneCanvas.addEventListener('pointercancel',()=>{viewerState.dragging=false;scheduleCameraRender();});
 sceneCanvas.addEventListener('contextmenu',e=>e.preventDefault());
 // Dedicated touch handling for mobile Safari: single-finger orbit/pan, pinch zoom.
 let touchView=null,lastTap=null;
 function touchMetrics(t){const a=t[0],b=t[1];return b?{x:(a.clientX+b.clientX)/2,y:(a.clientY+b.clientY)/2,d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),n:2}:{x:a.clientX,y:a.clientY,d:0,n:1};}
-sceneCanvas.addEventListener('touchstart',e=>{if(!e.touches.length)return;e.preventDefault();const p=touchMetrics(e.touches);touchView={...p,sx:p.x,sy:p.y,start:Date.now(),moved:e.touches.length>1};if(e.touches.length>1)lastTap=null;},{passive:false});
+sceneCanvas.addEventListener('touchstart',e=>{if(!e.touches.length)return;e.preventDefault();viewerState.dragging=true;const p=touchMetrics(e.touches);touchView={...p,sx:p.x,sy:p.y,start:Date.now(),moved:e.touches.length>1};if(e.touches.length>1)lastTap=null;},{passive:false});
 sceneCanvas.addEventListener('touchmove',e=>{if(!e.touches.length||!touchView)return;e.preventDefault();const p=touchMetrics(e.touches),q=touchView;
  if(p.n!==q.n){touchView={...p,sx:p.x,sy:p.y,start:Date.now(),moved:true};return;}
  const dx=p.x-q.x,dy=p.y-q.y;
@@ -3502,9 +3831,9 @@ sceneCanvas.addEventListener('touchmove',e=>{if(!e.touches.length||!touchView)re
  touchView={...q,...p,moved:q.moved||Math.hypot(p.x-q.sx,p.y-q.sy)>7};scheduleCameraRender();
 },{passive:false});
 sceneCanvas.addEventListener('touchend',e=>{if(!touchView)return;e.preventDefault();if(e.touches.length){const p=touchMetrics(e.touches);touchView={...p,sx:p.x,sy:p.y,start:Date.now(),moved:true};return;}
- const q=touchView;touchView=null;if(!q.moved&&q.n===1&&Date.now()-q.start<280){if(measureState.active){lastTap=null;if(!quickPanEnabled)measureAt(q.x,q.y);return;}const now=Date.now();if(lastTap&&now-lastTap.time<350&&Math.hypot(q.x-lastTap.x,q.y-lastTap.y)<24){focusZoom(Math.min(40,viewerState.zoom*2),q.x,q.y);lastTap=null;}else {lastTap={x:q.x,y:q.y,time:now};if(!quickPanEnabled)pickAt(q.x,q.y);}}else lastTap=null;
+ const q=touchView;touchView=null;viewerState.dragging=false;if(!q.moved&&q.n===1&&Date.now()-q.start<280){if(measureState.active){lastTap=null;if(!quickPanEnabled)measureAt(q.x,q.y);scheduleCameraRender();return;}const now=Date.now();if(lastTap&&now-lastTap.time<350&&Math.hypot(q.x-lastTap.x,q.y-lastTap.y)<24){focusZoom(Math.min(40,viewerState.zoom*2),q.x,q.y);lastTap=null;}else {lastTap={x:q.x,y:q.y,time:now};if(!quickPanEnabled)pickAt(q.x,q.y);}}else lastTap=null;scheduleCameraRender();
 },{passive:false});
-sceneCanvas.addEventListener('touchcancel',()=>{touchView=null;lastTap=null;});
+sceneCanvas.addEventListener('touchcancel',()=>{touchView=null;lastTap=null;viewerState.dragging=false;scheduleCameraRender();});
 sceneCanvas.addEventListener('keydown',e=>{
   const step=.12;
   if(e.key==='ArrowLeft')viewerState.yaw-=step;
@@ -4302,7 +4631,19 @@ function renderLoadPathPanel(d){
 function refreshWorkspacePanel(d,name){
   if(projectInputErrors().length)return;
   if(name==='guide')renderRoofGuide(d);
-  else if(name==='inspection'){renderExplodedStudio(d);renderAssemblyStudio(d);renderRoofConstruction(d);}
+  else if(name==='inspection'){
+    try {
+      renderExplodedStudio(d);
+      const explodedStatus=document.getElementById('explodedRenderStatus');
+      if(explodedStatus)explodedStatus.hidden=true;
+    } catch(err) {
+      console.error('Exploded 3D workspace:',err);
+      const explodedStatus=document.getElementById('explodedRenderStatus');
+      if(explodedStatus){explodedStatus.hidden=false;explodedStatus.textContent='Exploded 3D belum berhasil diperbarui. Main 3D dan panel inspeksi lainnya tetap dapat digunakan.';}
+    }
+    try {renderAssemblyStudio(d);} catch(err) {console.error('Component inspection renderer:',err);}
+    try {renderRoofConstruction(d);} catch(err) {console.error('Roof construction renderer:',err);}
+  }
   else if(name==='compare')drawComparisonStudio(d,false);
   else if(name==='drawings')renderDrawingsAndBOM(d);
   else if(name==='mechanical-drawing'){
@@ -4488,7 +4829,7 @@ function exportEngineeringReport(){
   const counts={pass:engineeringLastChecks.filter(c=>c.status==='pass').length,warn:engineeringLastChecks.filter(c=>c.status==='warn'||c.status==='fail').length,input:engineeringLastChecks.filter(c=>c.status==='input').length,manual:engineeringLastChecks.filter(c=>c.status==='manual').length,info:engineeringLastChecks.filter(c=>c.status==='info').length};
   const rows=[
     ['BAGIAN','KELOMPOK','ITEM','NILAI','SATUAN','STATUS','HASIL / CATATAN','TINDAKAN / SOLUSI','REFERENSI / BATAS'],
-    ['DOKUMEN','Informasi','Nama laporan','Laporan inspeksi sistem mounting','','','PV Rooftop Mechanical Simulator V3.2.3','',''],
+    ['DOKUMEN','Informasi','Nama laporan','Laporan inspeksi sistem mounting','','','PV Rooftop Mechanical Simulator V3.3.1','',''],
     ['DOKUMEN','Informasi','Nama proyek',$('drawingProjectTitle')?.value||'PV ROOFTOP MOUNTING SYSTEM','','','','',''],
     ['DOKUMEN','Informasi','Waktu ekspor',stamp,'','','','',''],
     ['DOKUMEN','Informasi','Jenis atap',ENG_ROOF_LABEL[d.roofType]||d.roofType,'','','','',''],
@@ -4532,7 +4873,7 @@ function exportEngineeringReport(){
   const delimiter=';';
   const csv=rows.map(row=>row.map(value=>{const text=String(value??'');return '"'+text.replace(/"/g,'""')+'"';}).join(delimiter)).join('\r\n');
   const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'});
-  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`PV_Mounting_Inspection_Report_${d.roofType}_V3_2_3.csv`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`PV_Mounting_Inspection_Report_${d.roofType}_V3_3_1.csv`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 
 
@@ -4647,6 +4988,33 @@ $('resetEngineeringInputs').addEventListener('click',()=>{
 $('reset').addEventListener('click',()=>preset('reset'));
 document.querySelectorAll('[data-preset]').forEach(btn=>btn.addEventListener('click',()=>preset(btn.dataset.preset)));
 
+// V3.3.x — persistent workspace navigation: sidebar on desktop, compact top navigation on mobile.
+const workspaceTabNav=document.querySelector('.workspace-tabs');
+const parameterPanel=document.getElementById('parameterPanel');
+const parameterHeading=parameterPanel?.querySelector('.section-head');
+let workspaceNavShell=null;
+if(workspaceTabNav&&parameterHeading&&!document.querySelector('.sidebar-workspace-nav')){
+  workspaceNavShell=document.createElement('section');
+  workspaceNavShell.className='sidebar-workspace-nav';
+  workspaceNavShell.setAttribute('aria-label','Navigasi workspace');
+  workspaceNavShell.innerHTML='<div class="sidebar-nav-heading"><span>WORKSPACE</span><small>Area kerja simulator</small></div>';
+  workspaceNavShell.appendChild(workspaceTabNav);
+  parameterHeading.insertAdjacentElement('beforebegin',workspaceNavShell);
+}else{
+  workspaceNavShell=document.querySelector('.sidebar-workspace-nav');
+}
+function placeWorkspaceNavigation(){
+  if(!workspaceNavShell||!parameterHeading)return;
+  const compact=window.matchMedia('(max-width:980px)').matches;
+  if(compact){
+    const layoutRoot=document.querySelector('.layout');
+    if(layoutRoot&&workspaceNavShell.parentElement!==layoutRoot.parentElement)layoutRoot.insertAdjacentElement('beforebegin',workspaceNavShell);
+  }else if(workspaceNavShell.parentElement!==parameterPanel){
+    parameterHeading.insertAdjacentElement('beforebegin',workspaceNavShell);
+  }
+}
+placeWorkspaceNavigation();
+window.addEventListener('resize',placeWorkspaceNavigation,{passive:true});
 const workspaceTabButtons=[...document.querySelectorAll('[data-workspace-tab]')];
 function activateWorkspaceTab(name,moveFocus=false){
   workspaceTabButtons.forEach(btn=>{
@@ -4658,6 +5026,7 @@ function activateWorkspaceTab(name,moveFocus=false){
   document.querySelectorAll('[data-workspace-panel]').forEach(panel=>{
     panel.hidden=panel.dataset.workspacePanel!==name;
   });
+  document.querySelector('.workspace-panels')?.classList.toggle('inspection-active',name==='inspection');
   if(name!=='assembly'&&assemblyTimer)stopAssemblyPlayback();
   refreshWorkspacePanel(getData(),name);
   if(moveFocus){const target=workspaceTabButtons.find(btn=>btn.dataset.workspaceTab===name);target?.focus();}
@@ -5161,6 +5530,9 @@ function drawExplodedCanvas(d){
  };
  draw3D(viewData,canvas,state,false);
 }
+// Explicit bridge for the primary viewer. The implementation remains private
+// inside this IIFE; only this controlled render entry point is exposed.
+window.PV_MECH_drawExplodedCanvas = drawExplodedCanvas;
 function exSetSelected(id){
  exSelected=exParts.includes(id)?id:'module';
  $ex('explodedStage').value=exSelected;
@@ -5174,6 +5546,7 @@ function renderExplodedStudio(d){
  const title=info[0];
  $ex('explodedRoofTag').textContent=({genteng:'GENTENG',spandek:'SPANDEK',standing:'STANDING SEAM',cor:'DAK BETON',sandwich:'SANDWICH PANEL'}[d.roofType]||'ROOFTOP')+' · 1 MODUL';
  $ex('explodedAmountOut').textContent=$ex('explodedAmount').value+'%';
+ syncExplodedTimeline();
  $ex('explodedPartCount').textContent='1 modul · '+Math.round(d.panelW)+' × '+Math.round(d.panelD)+' mm';
  $ex('explodedDetailCategory').textContent=exLabels[exSelected].toUpperCase();
  $ex('explodedDetailTitle').textContent=title;
@@ -5271,7 +5644,7 @@ function cadExportProfile(){
  const d=window.PV_MECH_getData?.()||getData(),c=cadCommon(),M=window.PV_MECH_COMPONENTS;
  const payload={
   schema:'PV-MOUNT-COMPONENT-PROFILE',schemaVersion:window.PV_MECH_CATALOG_SCHEMA?.version||'1.0',
-  simulatorVersion:M?.version||'3.2.2',profileStatus:'GENERIC_REFERENCE_NOT_VENDOR_VERIFIED',
+  simulatorVersion:'3.3.1',profileStatus:'GENERIC_REFERENCE_NOT_VENDOR_VERIFIED',
   roofType:d.roofType,componentRegistry:{common:c,roofAttachment:(M?.roofs?.[d.roofType]?.attachment)||{}},
   activeParameters:window.PV_MECH_ACTIVE_PARAMS||{},
   projectEnvelope:{moduleLengthMm:d.length,moduleWidthMm:d.width,moduleFrameParameterMm:d.frame,modules:d.n*d.rows},
@@ -5279,7 +5652,7 @@ function cadExportProfile(){
   verificationNote:'Populate manufacturerRecord only from traceable manufacturer documentation or verified physical measurement.'
  };
  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
- const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`PV_Component_Profile_${String(d.roofType).toUpperCase()}_V3_2_3.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`PV_Component_Profile_${String(d.roofType).toUpperCase()}_V3_3_1.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
  $ex('cadParamStatus').textContent='Profil komponen berhasil diekspor.';
 }
 async function cadImportProfileFile(file){
@@ -5333,10 +5706,43 @@ window.PV_MECH_refreshParametricUI=()=>{
 };
 cadInit();
 
-function exStop(){if(exTimer){clearInterval(exTimer);exTimer=null;}if($ex('explodedPlay'))$ex('explodedPlay').textContent='▶ Animasi assembly';}
-function exStart(){if(exTimer){exStop();return;}let v=0;$ex('explodedAmount').value='0';renderExplodedStudio(getData());$ex('explodedPlay').textContent='Ⅱ Jeda';exTimer=setInterval(()=>{v=Math.min(100,v+2);$ex('explodedAmount').value=String(v);renderExplodedStudio(getData());if(v>=100)exStop();},38);}
+function exStop(){if(exTimer){clearInterval(exTimer);exTimer=null;}if($ex('explodedPlay'))$ex('explodedPlay').textContent='▶ Animasi pemasangan';}
+function syncExplodedTimeline(){
+ const buttons=[...document.querySelectorAll('[data-ex-stage]')];
+ if(!buttons.length)return;
+ const amount=Number($ex('explodedAmount')?.value||0);
+ let nearest=buttons[0];
+ for(const b of buttons){if(Math.abs(Number(b.dataset.exAmount)-amount)<Math.abs(Number(nearest.dataset.exAmount)-amount))nearest=b;}
+ buttons.forEach(b=>b.setAttribute('aria-current',b===nearest?'step':'false'));
+ const label=nearest?.querySelector('span')?.textContent||'';
+ const status=$ex('explodedTimelineStatus');
+ if(status)status.textContent=amount<=1?'Assembly selesai · semua komponen berada pada posisi terpasang.':`Tahap visual: ${label} · pemisahan ${amount}%.`;
+}
+function exStart(){
+ if(exTimer){exStop();return;}
+ let v=100;
+ $ex('explodedAmount').value='100';
+ $ex('explodedStage').value='all';
+ renderExplodedStudio(getData());
+ $ex('explodedPlay').textContent='Ⅱ Jeda';
+ exTimer=setInterval(()=>{
+   v=Math.max(0,v-2);
+   $ex('explodedAmount').value=String(v);
+   renderExplodedStudio(getData());
+   if(v<=0)exStop();
+ },42);
+}
 $ex('explodedAmount').addEventListener('input',()=>{exStop();renderExplodedStudio(getData());});
 $ex('explodedStage').addEventListener('change',()=>{const v=$ex('explodedStage').value;if(exParts.includes(v))exSelected=v;renderExplodedStudio(getData());});
+document.querySelectorAll('[data-ex-stage]').forEach(btn=>btn.addEventListener('click',()=>{
+ exStop();
+ const role=btn.dataset.exStage,amount=Number(btn.dataset.exAmount);
+ if(!exParts.includes(role)||!Number.isFinite(amount))return;
+ exSelected=role;
+ $ex('explodedStage').value=role;
+ $ex('explodedAmount').value=String(amount);
+ renderExplodedStudio(getData());
+}));
 $ex('explodedPlay').addEventListener('click',exStart);
 $ex('explodedReset').addEventListener('click',()=>{exStop();$ex('explodedAmount').value='0';$ex('explodedStage').value='all';exSelected='module';exCamera.zoom=1.4;exCamera.panX=0;exCamera.panY=0;exCamera.yaw=viewerState.yaw;exCamera.elevation=viewerState.elevation;renderExplodedStudio(getData());});
 window.renderExplodedStudio=renderExplodedStudio;
