@@ -1,3 +1,7 @@
 {
-  "cleanUrls": true
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "proxy": {
+    "entrypoint": "proxy.js"
+  }
 }
